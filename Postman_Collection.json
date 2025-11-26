@@ -1,0 +1,143 @@
+{
+  "info": {
+    "_postman_id": "langchain-fastapi-collection",
+    "name": "LangChain FastAPI Collection",
+    "description": "API collection for FastAPI + LangChain + pgvector project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Documents",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"page_content\": \"FastAPI is a modern, fast web framework for building APIs with Python 3.6+ based on standard Python type hints.\",\n    \"metadata\": {\n      \"source\": \"fastapi_docs\",\n      \"version\": \"0.100\",\n      \"topic\": \"web_framework\"\n    }\n  },\n  {\n    \"page_content\": \"PostgreSQL is a powerful, open source object-relational database system that uses and extends the SQL language combined with many features that safely store and scale the most complicated data workloads.\",\n    \"metadata\": {\n      \"source\": \"postgresql_docs\",\n      \"category\": \"database\",\n      \"type\": \"relational\"\n    }\n  },\n  {\n    \"page_content\": \"Vector databases store data as high-dimensional vectors, enabling semantic search and similarity matching. They are essential for building AI applications.\",\n    \"metadata\": {\n      \"source\": \"tech_tutorial\",\n      \"category\": \"databases\",\n      \"technology\": \"pgvector\"\n    }\n  },\n  {\n    \"page_content\": \"LangChain is a framework for developing applications powered by language models. It enables applications that are data-aware and agentic.\",\n    \"metadata\": {\n      \"source\": \"langchain_docs\",\n      \"framework\": \"langchain\",\n      \"version\": \"latest\"\n    }\n  }\n]\n"
+        },
+        "url": {
+          "raw": "{{base_url}}/add-documents/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "add-documents",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Document IDs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/get-all-ids/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "get-all-ids",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Documents by IDs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ids\": []\n}\n"
+        },
+        "url": {
+          "raw": "{{base_url}}/get-documents-by-ids/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "get-documents-by-ids",
+            ""
+          ]
+        },
+        "description": "Retrieve specific documents by their IDs. Copy IDs from 'Get All Document IDs' endpoint and paste in the 'ids' array."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Documents",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ids\": []\n}\n"
+        },
+        "url": {
+          "raw": "{{base_url}}/delete-documents/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "delete-documents",
+            ""
+          ]
+        },
+        "description": "Delete documents by their IDs. Copy IDs from 'Get All Document IDs' endpoint and paste in the 'ids' array."
+      },
+      "response": []
+    },
+    {
+      "name": "Chat Query",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/chat/?msg=What is FastAPI?",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "chat",
+            ""
+          ],
+          "query": [
+            {
+              "key": "msg",
+              "value": "What is FastAPI?"
+            }
+          ]
+        },
+        "description": "Ask a question about the documents. The system will search for relevant documents and generate an answer using GPT-3.5-turbo."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
